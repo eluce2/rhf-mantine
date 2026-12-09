@@ -1,5 +1,11 @@
 # rhf-mantine
 
+## 3.0.6
+
+### Patch Changes
+
+- Update vite to 8.1.7 and refresh postcss, smol-toml, and zod to clear Dependabot security alerts.
+
 ## 3.0.5
 
 ### Patch Changes
