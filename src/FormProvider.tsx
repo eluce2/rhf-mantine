@@ -35,13 +35,16 @@ import { createTimeInputField } from "./RHFTimeInput";
 import { createYearPicker } from "./RHFYearPicker";
 import { createYearPickerInput } from "./RHFYearPickerInput";
 
-type CreateFormProviderProps<T extends FieldValues> = FormProviderProps<T> & {
-  onSubmit?: SubmitHandler<T>;
+type CreateFormProviderProps<
+  T extends FieldValues,
+  TTransformedValues = T,
+> = FormProviderProps<T, any, TTransformedValues> & {
+  onSubmit?: SubmitHandler<TTransformedValues>;
   onError?: SubmitErrorHandler<T>;
 };
 
-type FormComponent<T extends FieldValues> = React.FC<
-  CreateFormProviderProps<T> & { debug?: boolean }
+type FormComponent<T extends FieldValues, TTransformedValues = T> = React.FC<
+  CreateFormProviderProps<T, TTransformedValues> & { debug?: boolean }
 > & {
   Autocomplete: ReturnType<typeof createAutocompleteField<T>>;
   Checkbox: ReturnType<typeof createCheckboxField<T>>;
@@ -75,8 +78,11 @@ type FormComponent<T extends FieldValues> = React.FC<
 
 export const createFormProvider = <
   T extends FieldValues = FieldValues,
->(): FormComponent<T> => {
-  const Form = (props: CreateFormProviderProps<T> & { debug?: boolean }) => {
+  TTransformedValues = T,
+>(): FormComponent<T, TTransformedValues> => {
+  const Form = (
+    props: CreateFormProviderProps<T, TTransformedValues> & { debug?: boolean },
+  ) => {
     const {
       onSubmit = (values) => console.log(values),
       onError = (err) => console.error(err),
